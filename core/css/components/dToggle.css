@@ -1,0 +1,153 @@
+/*
+ * copyright 2019-2026 dstrn
+ * licensed under the apache license, version 2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+
+/* dToggle */
+d-toggle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: fit-content;
+  box-sizing: border-box;
+}
+
+d-toggle .d-toggle-track {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  min-width: fit-content;
+  border-radius: var(--base-radius);
+  height: 2.4em;
+  overflow: hidden;
+  border: var(--border-s);
+  background-color: var(--d-toggle-bg, var(--container-l));
+  z-index: 1;
+  padding: 0.2em;
+  box-sizing: border-box;
+}
+
+d-toggle:not(.is-mounted) {
+  flex-direction: row;
+  border-radius: var(--base-radius);
+  height: 2.4em;
+  min-height: 2.4em;
+  overflow: hidden;
+  border: var(--border-s);
+  background-color: var(--d-toggle-bg, var(--container-l));
+  padding: 0.2em;
+}
+
+d-toggle.error .d-toggle-track,
+d-toggle.invalid .d-toggle-track {
+  border-color: var(--red);
+}
+
+d-toggle.shaking .d-toggle-track {
+  animation: errorShake .5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+d-toggle[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+d-toggle[disabled] > * {
+  pointer-events: none;
+}
+
+d-toggle button {
+  --surface: var(--d-toggle-bg, var(--container-l));
+  --bg: var(--d-toggle-active, var(--accent));
+  position: relative;
+  flex: 1;
+  background-color: transparent !important;
+  outline: none;
+  border: none;
+  min-width: fit-content;
+  cursor: pointer;
+  font-size: inherit;
+  border-radius: var(--base-radius);
+  z-index: 3;
+  transform-origin: center center;
+  transform: scale(1);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+:where(d-toggle button) {
+  color: var(--d-toggle-text, oklch(from var(--surface) clamp(0.16, (0.68 - l) * 1000, 0.93) 0 0));
+}
+
+d-toggle button:active {
+  transform: scale(0.97);
+}
+
+:where(d-toggle:not(.animating) button.active, d-toggle:not(.animating) button.active *, d-toggle button.d-toggle-entering, d-toggle button.d-toggle-entering *) {
+  color: var(--d-toggle-text-active, oklch(from var(--bg) clamp(0, (0.85 - l) * 1000, 1) 0 0));
+}
+
+d-toggle button.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--d-toggle-active, var(--accent));
+  border-radius: calc(var(--base-radius) - .25em);
+  z-index: -1;
+  opacity: 1;
+  transition: opacity 0.15s ease;
+}
+
+d-toggle.animating button.active::before {
+  opacity: 0;
+}
+
+d-toggle .d-toggle-ghost {
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  height: calc(100% - 0.4em);
+  background-color: var(--d-toggle-active, var(--accent));
+  border-radius: calc(var(--base-radius) - .25em);
+  z-index: 2;
+  will-change: transform;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  animation: dToggleMorph 0.35s linear forwards;
+}
+
+d-toggle .d-toggle-hover-ghost {
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  height: calc(100% - 0.4em);
+  background-color: var(--d-toggle-hover, color-mix(in srgb, var(--content-l) 6%, transparent));
+  border-radius: calc(var(--base-radius) - .25em);
+  z-index: 1;
+  will-change: transform, width, opacity;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  opacity: 0;
+  transition: transform 0.24s cubic-bezier(0.25, 1, 0.5, 1), width 0.24s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.15s ease;
+}
+
+@keyframes dToggleMorph {
+  0% {
+    transform: translateX(0) scaleX(1) scaleY(1) skewX(0deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+
+  45% {
+    transform: translateX(calc(var(--delta-x) * 0.45)) scaleX(0.62) scaleY(0.68) skewX(var(--skew-angle));
+    animation-timing-function: cubic-bezier(0.1, 1.25, 0.3, 1);
+  }
+
+  100% {
+    transform: translateX(var(--delta-x)) scaleX(var(--scale-x)) scaleY(1) skewX(0deg);
+  }
+}

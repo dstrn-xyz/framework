@@ -1,0 +1,53 @@
+/*
+ * copyright 2019-2026 dstrn
+ * licensed under the apache license, version 2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+
+/* dTooltip */
+d-tooltip {
+  display: inline-flex;
+  vertical-align: middle;
+  position: relative;
+}
+
+d-tooltip .d-tooltip-trigger {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+}
+
+d-tooltip .d-tooltip-trigger>[disabled] {
+  pointer-events: none;
+}
+
+d-tooltip>d-popover {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.d-tooltip-bubble {
+  --surface: var(--container);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.3em 0.6em;
+  background: var(--surface);
+  border: var(--border-s);
+  border-radius: calc(var(--base-radius) * 0.75);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:where(.d-tooltip-bubble) {
+  color: oklch(from var(--surface) clamp(0.16, (0.68 - l) * 1000, 0.93) 0 0);
+}
+
+.d-tooltip-bubble d-key {
+  font-size: 0.9em;
+  pointer-events: none;
+}

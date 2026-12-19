@@ -1,0 +1,104 @@
+/*
+ * copyright 2019-2026 dstrn
+ * licensed under the apache license, version 2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+
+/* dTextInput */
+d-text-input {
+  display: flex;
+  flex-direction: column;
+}
+
+d-text-input.error .input-wrapper,
+d-text-input.invalid .input-wrapper,
+d-text-input.error .input-wrapper:hover,
+d-text-input.error .input-wrapper:focus-within,
+d-text-input.invalid .input-wrapper:hover,
+d-text-input.invalid .input-wrapper:focus-within {
+  border-color: var(--red);
+  box-shadow: none;
+}
+
+d-text-input.shaking .input-wrapper {
+  animation: errorShake .5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+d-text-input.error .input-wrapper input::placeholder,
+d-text-input.invalid .input-wrapper input::placeholder {
+  color: var(--red-inactive);
+}
+
+d-text-input.error .input-wrapper i,
+d-text-input.invalid .input-wrapper i,
+d-text-input.error .input-wrapper:has(input:not(:disabled)):focus-within i,
+d-text-input.error .input-wrapper:has(input:not(:disabled)):hover i,
+d-text-input.invalid .input-wrapper:has(input:not(:disabled)):focus-within i,
+d-text-input.invalid .input-wrapper:has(input:not(:disabled)):hover i {
+  color: var(--red);
+  transform: none;
+}
+
+d-text-input:focus-within span {
+  background-color: var(--container);
+}
+
+d-text-input span {
+  width: fit-content;
+  font-size: .75em;
+  padding: .25em .5em;
+  border-radius: calc(var(--base-radius) - .25em);
+  background-color: var(--container);
+  color: var(--content);
+  border: var(--border-s);
+  transition: all .3s ease;
+}
+
+d-text-input .input-wrapper:has(input[type="number"]) input {
+  -webkit-appearance: none;
+  -moz-appearance: textfield;
+  appearance: none;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+d-text-input .input-wrapper:has(input[type="number"]) input::-webkit-inner-spin-button,
+d-text-input .input-wrapper:has(input[type="number"]) input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+d-text-input .number-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-right: -0.25em;
+}
+
+d-text-input .num-btn {
+  background: transparent;
+  border: none;
+  color: var(--content-d);
+  cursor: pointer;
+  padding: 0 0.5em;
+  line-height: 0.5;
+  transition: color 0.2s ease, transform 0.1s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 0.75em;
+}
+
+d-text-input .num-btn i {
+  font-size: 0.7em;
+}
+
+d-text-input .num-btn:hover {
+  color: var(--accent);
+}
+
+d-text-input .num-btn:active {
+  transform: scale(0.9);
+}

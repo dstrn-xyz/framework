@@ -1,0 +1,223 @@
+/*
+ * copyright 2019-2026 dstrn
+ * licensed under the apache license, version 2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+
+/* dDrawer */
+d-drawer {
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  overflow: hidden;
+}
+
+[d-paused] d-drawer,
+[d-paused] d-drawer *,
+[d-paused] d-drawer *::before,
+[d-paused] d-drawer *::after,
+[d-paused] d-modal,
+[d-paused] d-modal *,
+[d-paused] d-modal *::before,
+[d-paused] d-modal *::after {
+  animation-play-state: running !important;
+}
+
+d-drawer .drawer-wrapper {
+  --surface: var(--container);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--surface);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 4;
+  transform: translate3d(-100%, 0, 0);
+}
+
+:where(d-drawer .drawer-wrapper) {
+  color: oklch(from var(--surface) clamp(0.16, (0.68 - l) * 1000, 0.93) 0 0);
+}
+
+d-drawer[direction="left"] .drawer-wrapper,
+d-drawer:not([direction]) .drawer-wrapper {
+  transform: translate3d(-100%, 0, 0);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+d-drawer[direction="right"] .drawer-wrapper {
+  transform: translate3d(100%, 0, 0);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+d-drawer[direction="top"] .drawer-wrapper {
+  transform: translate3d(0, -100%, 0);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+d-drawer[direction="bottom"] .drawer-wrapper {
+  transform: translate3d(0, 100%, 0);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+d-drawer .wave-container {
+  position: absolute;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+
+d-drawer[direction="left"] .wave-container,
+d-drawer:not([direction]) .wave-container {
+  top: 0;
+  left: 0;
+  width: 150%;
+  height: 100%;
+  transform: translate3d(-100%, 0, 0);
+}
+
+d-drawer[direction="right"] .wave-container {
+  top: 0;
+  right: 0;
+  width: 150%;
+  height: 100%;
+  transform: translate3d(100%, 0, 0);
+}
+
+d-drawer[direction="top"] .wave-container {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 150%;
+  transform: translate3d(0, -100%, 0);
+}
+
+d-drawer[direction="bottom"] .wave-container {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150%;
+  transform: translate3d(0, 100%, 0);
+}
+
+d-drawer .wave-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  overflow: hidden;
+}
+
+/* left direction */
+d-drawer[direction="left"] .wave-wrap,
+d-drawer:not([direction]) .wave-wrap {
+  flex-direction: row;
+}
+
+d-drawer[direction="left"] .wave-fill,
+d-drawer:not([direction]) .wave-fill {
+  width: 80%;
+  height: 100%;
+  background-color: var(--wave-color);
+  order: 1;
+}
+
+d-drawer[direction="left"] .wave,
+d-drawer:not([direction]) .wave {
+  width: 20%;
+  height: 140%;
+  background: var(--wave-color);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 1000' preserveAspectRatio='none'%3E%3Cpath d='M60 0 Q0 125 60 250 T60 500 T60 750 T60 1000 H0 V0 Z' fill='white'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 1000' preserveAspectRatio='none'%3E%3Cpath d='M60 0 Q0 125 60 250 T60 500 T60 750 T60 1000 H0 V0 Z' fill='white'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: repeat-y;
+  mask-repeat: repeat-y;
+  transform: translateY(var(--position));
+  order: 2;
+}
+
+/* right direction */
+d-drawer[direction="right"] .wave-wrap {
+  flex-direction: row;
+}
+
+d-drawer[direction="right"] .wave {
+  width: 20%;
+  height: 140%;
+  background: var(--wave-color);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 1000' preserveAspectRatio='none'%3E%3Cpath d='M60 0 Q0 125 60 250 T60 500 T60 750 T60 1000 H0 V0 Z' fill='white'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 1000' preserveAspectRatio='none'%3E%3Cpath d='M60 0 Q0 125 60 250 T60 500 T60 750 T60 1000 H0 V0 Z' fill='white'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: repeat-y;
+  mask-repeat: repeat-y;
+  transform: translateY(var(--position)) scaleX(-1);
+  order: 1;
+}
+
+d-drawer[direction="right"] .wave-fill {
+  width: 80%;
+  height: 100%;
+  background-color: var(--wave-color);
+  order: 2;
+}
+
+/* top direction */
+d-drawer[direction="top"] .wave-wrap {
+  flex-direction: column;
+}
+
+d-drawer[direction="top"] .wave-fill {
+  width: 100%;
+  height: 80%;
+  background-color: var(--wave-color);
+  order: 1;
+}
+
+d-drawer[direction="top"] .wave {
+  width: 140%;
+  height: 20%;
+  background: var(--wave-color);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q125 0 250 60 T500 60 T750 60 T1000 60 V120 H0 Z' fill='white'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q125 0 250 60 T500 60 T750 60 T1000 60 V120 H0 Z' fill='white'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  transform: translateX(var(--position)) scaleY(-1);
+  order: 2;
+}
+
+/* bottom direction */
+d-drawer[direction="bottom"] .wave-wrap {
+  flex-direction: column;
+}
+
+d-drawer[direction="bottom"] .wave {
+  width: 140%;
+  height: 20%;
+  background: var(--wave-color);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q125 0 250 60 T500 60 T750 60 T1000 60 V120 H0 Z' fill='white'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q125 0 250 60 T500 60 T750 60 T1000 60 V120 H0 Z' fill='white'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  transform: translateX(var(--position));
+  order: 1;
+}
+
+d-drawer[direction="bottom"] .wave-fill {
+  width: 100%;
+  height: 80%;
+  background-color: var(--wave-color);
+  order: 2;
+}

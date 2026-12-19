@@ -1,0 +1,170 @@
+/*
+ * copyright 2019-2026 dstrn
+ * licensed under the apache license, version 2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+
+/* dMenubar */
+d-menubar {
+  display: inline-flex;
+  vertical-align: middle;
+  position: relative;
+}
+
+d-menubar .d-menubar-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+  padding: 0.2em;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+d-menubar .d-menubar-trigger {
+  --surface: var(--container-l);
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35em 0.7em;
+  border-radius: calc(var(--base-radius) * 0.75);
+  line-height: 1.25;
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+d-menubar button.d-menubar-trigger {
+  color: oklch(from var(--surface) clamp(0.16, (0.68 - l) * 1000, 0.93) 0 0);
+}
+
+d-menubar .d-menubar-trigger:hover,
+d-menubar .d-menubar-trigger.active,
+d-menubar .d-menubar-trigger:focus-visible {
+  background: color-mix(in srgb, var(--content-l) 7%, transparent);
+}
+
+:where(d-menubar .d-menubar-trigger:hover, d-menubar .d-menubar-trigger.active, d-menubar .d-menubar-trigger:focus-visible) {
+  color: var(--content-l);
+}
+
+d-menubar .d-menubar-panel {
+  --surface: var(--container-l);
+  min-width: 12em;
+  padding: 0.6em;
+  background: var(--surface);
+  border: var(--border-s);
+  border-radius: var(--base-radius);
+  box-sizing: border-box;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+d-menubar .d-menubar-sep {
+  border: none;
+  border-top: var(--border-s);
+  margin: 0.3em 0.2em;
+  height: 0;
+}
+
+d-menubar .d-menubar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.35em 0.6em;
+  border-radius: calc(var(--base-radius) * 0.75);
+  cursor: pointer;
+  outline: none;
+  box-sizing: border-box;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+:where(d-menubar .d-menubar-item) {
+  color: var(--content-l);
+}
+
+d-menubar .d-menubar-item .d-menubar-label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+d-menubar .d-menubar-item .d-menubar-indicator {
+  font-size: 0.95em;
+  width: 1.2em;
+  text-align: center;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+d-menubar .d-menubar-item .d-menubar-indicator-placeholder {
+  width: 1.2em;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+d-menubar .d-menubar-item .d-menubar-chevron {
+  font-size: 0.85em;
+  margin-inline-start: auto;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+d-menubar .d-menubar-item d-key {
+  margin-inline-start: auto;
+  font-size: 0.85em;
+  pointer-events: none;
+}
+
+d-menubar .d-menubar-item:hover,
+d-menubar .d-menubar-item:focus-visible,
+d-menubar .d-menubar-item.active {
+  background: color-mix(in srgb, var(--content-l) 7%, transparent);
+}
+
+:where(d-menubar .d-menubar-item:hover, d-menubar .d-menubar-item:focus-visible, d-menubar .d-menubar-item.active) {
+  color: var(--content-l);
+}
+
+d-menubar .d-menubar-item:hover .d-menubar-indicator,
+d-menubar .d-menubar-item:focus-visible .d-menubar-indicator,
+d-menubar .d-menubar-item.active .d-menubar-indicator {
+  color: currentColor;
+}
+
+d-menubar .d-menubar-item:hover .d-menubar-chevron,
+d-menubar .d-menubar-item:focus-visible .d-menubar-chevron,
+d-menubar .d-menubar-item.active .d-menubar-chevron {
+  opacity: 1;
+}
+
+d-menubar .d-menubar-item.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+d-menubar .d-menubar-item.d-menubar-sub-trigger {
+  position: relative;
+}
+
+d-menubar .d-menubar-sub-panel {
+  min-width: 12em;
+}
+
+d-menubar[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+d-menubar[disabled] > * {
+  pointer-events: none;
+}

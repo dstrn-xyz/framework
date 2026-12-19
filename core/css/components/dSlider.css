@@ -1,0 +1,105 @@
+/*
+ * copyright 2019-2026 dstrn
+ * licensed under the apache license, version 2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+
+/* dSlider */
+d-slider {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  min-height: 2em;
+  outline: none;
+}
+
+d-slider[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+d-slider[disabled] > * {
+  pointer-events: none;
+}
+
+d-slider .sl-bg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 4px;
+  margin: calc(1em - 2px) 0;
+  background-color: var(--d-slider-track, var(--border-muted));
+  border-radius: calc(var(--base-radius) * 0.5);
+  cursor: pointer;
+  transform-origin: center center;
+  transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+d-slider>.error-message {
+  margin-top: 0;
+}
+
+d-slider.is-dragging .sl-bg {
+  transform: scaleY(1.5);
+  transition: transform 0.15s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+d-slider.error .sl-fill,
+d-slider.invalid .sl-fill {
+  background-color: var(--red);
+}
+
+d-slider.error .sl-thumb,
+d-slider.invalid .sl-thumb {
+  background-color: var(--red);
+}
+
+d-slider .sl-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--d-slider-fill, var(--accent-d));
+  border-radius: calc(var(--base-radius) * 0.5);
+  cursor: pointer;
+  transform-origin: left center;
+  transform: scaleX(var(--slider-scale-x, 0.5));
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+d-slider.is-dragging .sl-fill {
+  transform: scaleX(var(--slider-scale-x, 0.5)) scaleY(0.72);
+  transition: none !important;
+}
+
+d-slider .sl-thumb {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--slider-scale-x, 0.5) * (100% - 24px));
+  width: 24px;
+  height: 12px;
+  background: var(--d-slider-thumb, var(--accent));
+  border-radius: calc(var(--base-radius) * 0.75);
+  z-index: 2;
+  cursor: pointer;
+  transform-origin: center center;
+  transform: translateY(-50%);
+  transition: left 0.35s cubic-bezier(0.25, 1, 0.5, 1), transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+d-slider:hover .sl-thumb {
+  transform: translateY(-50%) scale(1.15);
+  transition: left 0.35s cubic-bezier(0.25, 1, 0.5, 1), transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+d-slider.is-dragging .sl-thumb {
+  transform: translateY(-50%) scale(1.3, 1.1);
+  transition: none !important;
+}
+
+d-slider.shaking .sl-bg {
+  animation: errorShake .5s cubic-bezier(0.4, 0, 0.2, 1);
+}

@@ -1,0 +1,40 @@
+/*
+ * copyright 2019-2026 dstrn
+ * licensed under the apache license, version 2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+
+/* dContextMenu */
+d-context-menu {
+  display: block;
+}
+
+d-context-menu .context-wrapper {
+  --surface: var(--container-l);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: var(--border-s);
+  border-radius: var(--base-radius);
+  padding: 0.6em;
+  width: max-content;
+}
+
+d-context-menu .context-element {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  border-radius: calc(var(--base-radius) * 0.75);
+  cursor: pointer;
+  outline: none;
+  box-sizing: border-box;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+:where(d-context-menu .context-element) {
+  color: var(--content-l);
+}
+
+d-context-menu .context-element:hover {
+  background-color: color-mix(in srgb, var(--content-l) 7%, transparent);
+}

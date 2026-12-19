@@ -1,0 +1,207 @@
+/*
+ * copyright 2019-2026 dstrn
+ * licensed under the apache license, version 2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+
+/* dPopover */
+d-popover {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+d-popover .d-popover-trigger {
+  display: inline-flex;
+  align-items: center;
+}
+
+d-popover .d-popover-portal {
+  position: fixed;
+  inset: auto;
+  left: 0;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--content);
+  overflow: visible;
+  z-index: 99999;
+  pointer-events: none;
+  visibility: hidden;
+  transition: display 0.22s allow-discrete, overlay 0.22s allow-discrete;
+}
+
+d-popover .d-popover-portal:not(.open):not(.closing):not(:popover-open) {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+d-popover .d-popover-portal:popover-open {
+  display: block;
+}
+
+d-popover .d-popover-portal.open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+d-popover .d-popover-portal.closing {
+  visibility: visible;
+  pointer-events: none;
+}
+
+d-popover .d-popover-surface {
+  --surface: var(--container);
+  --d-pop-dx: 0px;
+  --d-pop-dy: -6px;
+  background: var(--surface);
+  border: var(--border-s);
+  border-radius: var(--base-radius);
+  padding: var(--space-m);
+  color: var(--content);
+  box-sizing: border-box;
+  opacity: 0;
+  filter: blur(6px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transform: translate(var(--d-pop-dx), var(--d-pop-dy));
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+d-popover[unstyled] .d-popover-surface {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+d-popover[match-width] .d-popover-surface {
+  width: 100%;
+}
+
+d-popover .d-popover-portal[side="bottom"] .d-popover-surface {
+  --d-pop-dx: 0px;
+  --d-pop-dy: -6px;
+}
+
+d-popover .d-popover-portal[side="top"] .d-popover-surface {
+  --d-pop-dx: 0px;
+  --d-pop-dy: 6px;
+}
+
+d-popover .d-popover-portal[side="right"] .d-popover-surface {
+  --d-pop-dx: -6px;
+  --d-pop-dy: 0px;
+}
+
+d-popover .d-popover-portal[side="left"] .d-popover-surface {
+  --d-pop-dx: 6px;
+  --d-pop-dy: 0px;
+}
+
+d-popover .d-popover-portal.open .d-popover-surface {
+  animation: dPopoverEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+d-popover .d-popover-portal:popover-open .d-popover-surface {
+  animation: dPopoverEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+d-popover .d-popover-portal.closing .d-popover-surface {
+  animation: dPopoverLeave 0.15s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+d-popover .d-popover-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  margin-bottom: 0.6em;
+}
+
+d-popover .d-popover-title {
+  font-size: 1em;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.25;
+}
+
+:where(d-popover .d-popover-title) {
+  color: var(--content-l);
+}
+
+d-popover .d-popover-desc {
+  font-size: 0.9em;
+  margin: 0;
+  line-height: 1.35;
+}
+
+:where(d-popover .d-popover-desc) {
+  color: var(--content-d);
+}
+
+@keyframes dPopoverEnter {
+  0% {
+    opacity: 0;
+    transform: translate(var(--d-pop-dx), var(--d-pop-dy));
+    filter: blur(6px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0px);
+  }
+}
+
+@keyframes dPopoverLeave {
+  0% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--d-pop-dx), var(--d-pop-dy));
+    filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  d-popover .d-popover-portal.open .d-popover-surface,
+  d-popover .d-popover-portal.closing .d-popover-surface {
+    animation: none;
+    transition: none;
+  }
+
+  d-popover .d-popover-portal.open .d-popover-surface {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (pointer: coarse) {
+  d-popover .d-popover-portal {
+    transition-duration: 0.31s;
+  }
+
+  d-popover .d-popover-surface {
+    transition-duration: 0.34s;
+  }
+
+  d-popover .d-popover-portal.open .d-popover-surface,
+  d-popover .d-popover-portal:popover-open .d-popover-surface {
+    animation-duration: 0.34s;
+  }
+
+  d-popover .d-popover-portal.closing .d-popover-surface {
+    animation-duration: 0.21s;
+  }
+}

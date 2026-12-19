@@ -1,0 +1,139 @@
+/*
+ * copyright 2019-2026 dstrn
+ * licensed under the apache license, version 2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+
+/* dDatePicker */
+d-datepicker {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  user-select: none;
+  font-family: inherit;
+}
+
+d-datepicker[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+d-datepicker[disabled] > * {
+  pointer-events: none;
+}
+
+.d-datepicker-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 12em;
+  height: 2.4em;
+  padding: 0 var(--space-m);
+  border-radius: var(--base-radius);
+  border: var(--border-s);
+  background: var(--container-l);
+  color: var(--content-l);
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.14s ease;
+}
+
+d-datepicker:not(.error):not(.invalid) .d-datepicker-trigger:hover:not(:disabled) {
+  border-color: var(--border-muted);
+  background: color-mix(in srgb, var(--container) 88%, var(--container-l));
+}
+
+.d-datepicker-trigger:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.d-datepicker-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.d-datepicker-trigger.is-open {
+  border-color: var(--accent);
+}
+
+d-datepicker.error .d-datepicker-trigger,
+d-datepicker.invalid .d-datepicker-trigger {
+  border-color: var(--red);
+}
+
+d-datepicker.error .d-datepicker-icon,
+d-datepicker.invalid .d-datepicker-icon {
+  color: var(--red);
+}
+
+.d-datepicker-trigger:disabled,
+.d-datepicker-trigger.disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.d-datepicker-icon {
+  color: var(--content-d);
+  flex-shrink: 0;
+  font-size: 1.1em;
+  transition: color 0.2s ease;
+}
+
+d-datepicker:not(.error):not(.invalid) .d-datepicker-trigger:hover .d-datepicker-icon {
+  color: var(--content-l);
+}
+
+.d-datepicker-text {
+  flex: 1;
+  margin: 0 var(--space-s);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1em;
+  color: var(--content-l);
+}
+
+.d-datepicker-text.is-placeholder {
+  color: var(--content-d);
+  font-weight: 400;
+}
+
+.d-datepicker-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.d-datepicker-clear {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  color: var(--content-d);
+  cursor: pointer;
+  transition: color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+}
+
+.d-datepicker-clear:hover {
+  color: var(--red);
+  background: color-mix(in srgb, var(--content-l) 7%, transparent);
+  transform: scale(1.1);
+}
+
+.d-datepicker-calendar {
+  width: 17.5em;
+  max-width: 100%;
+}
+
+d-datepicker.shaking .d-datepicker-trigger {
+  animation: errorShake .5s cubic-bezier(0.4, 0, 0.2, 1);
+}

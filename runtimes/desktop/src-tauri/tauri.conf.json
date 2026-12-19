@@ -1,0 +1,38 @@
+{
+  "productName": "dframework",
+  "version": "1.0.0",
+  "identifier": "com.dframework.app",
+  "build": {
+    "devUrl": "http://localhost:8250",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "create": false,
+        "title": "dframework",
+        "width": 1280,
+        "height": 720,
+        "minWidth": 800,
+        "minHeight": 600,
+        "resizable": true,
+        "backgroundColor": "#0a0a0a"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost ws: wss:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "macOS": {
+      "entitlements": "entitlements.plist"
+    },
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ]
+  }
+}

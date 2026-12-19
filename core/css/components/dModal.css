@@ -1,0 +1,137 @@
+/*
+ * copyright 2019-2026 dstrn
+ * licensed under the apache license, version 2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+
+/* dModal */
+d-modal {
+  position: fixed;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  height: 100svh;
+  width: 100vw;
+  display: flex;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  visibility: hidden;
+  pointer-events: none;
+  background-color: rgba(0, 0, 0, 0);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  contain: layout paint;
+  overscroll-behavior: contain;
+  transition:
+    background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-backdrop-filter 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.24s;
+}
+
+d-modal.open {
+  visibility: visible;
+  pointer-events: auto;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+d-modal.closing {
+  visibility: visible;
+  pointer-events: none;
+  background-color: rgba(0, 0, 0, 0);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+d-modal .d-modal-wrapper {
+  --surface: var(--container-l);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: calc(var(--base-radius) + .3em);
+  background: var(--surface);
+  border: var(--border-s);
+  box-sizing: border-box;
+  max-width: 90%;
+  max-height: 90%;
+  opacity: 0;
+  transform: translateY(14px);
+  filter: blur(8px);
+  overflow: hidden;
+}
+
+:where(d-modal .d-modal-wrapper) {
+  color: oklch(from var(--surface) clamp(0.16, (0.68 - l) * 1000, 0.93) 0 0);
+}
+
+d-modal.open .d-modal-wrapper {
+  opacity: 1;
+  transform: none;
+  filter: blur(0px);
+  animation: dModalOpen 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+d-modal.closing .d-modal-wrapper {
+  opacity: 0;
+  transform: translateY(10px);
+  filter: blur(6px);
+  animation: dModalClose 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes dModalOpen {
+  0% {
+    transform: translateY(14px);
+    opacity: 0;
+    filter: blur(8px);
+  }
+
+  100% {
+    transform: none;
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+@keyframes dModalClose {
+  0% {
+    transform: none;
+    opacity: 1;
+    filter: blur(0px);
+  }
+
+  100% {
+    transform: translateY(10px);
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+
+d-modal .d-modal-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  background: transparent;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+}
+
+@media (pointer: coarse) {
+  d-modal {
+    transition-duration: 0.34s;
+  }
+
+  d-modal.open .d-modal-wrapper {
+    animation-duration: 0.42s;
+  }
+
+  d-modal.closing .d-modal-wrapper {
+    animation-duration: 0.28s;
+  }
+}

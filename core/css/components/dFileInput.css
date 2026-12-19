@@ -1,0 +1,371 @@
+/*
+ * copyright 2019-2026 dstrn
+ * licensed under the apache license, version 2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+
+/* dFileInput */
+d-file-input {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+d-file-input[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+d-file-input[disabled] > * {
+  pointer-events: none;
+}
+
+d-file-input .d-file-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  box-sizing: border-box;
+}
+
+d-file-input .d-file-dropzone {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 0.75em 1.25em;
+  background-color: var(--container-l);
+  border: 2px dashed var(--border-muted);
+  border-radius: var(--base-radius);
+  overflow: hidden;
+  cursor: pointer;
+  container-type: inline-size;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+d-file-input:not(.is-compact) .d-file-dropzone {
+  min-height: 5.5em;
+  padding: 1em 1.25em;
+}
+
+d-file-input.is-compact .d-file-dropzone {
+  min-height: 2.5em;
+  padding: 0.35em 1em;
+}
+
+d-file-input.is-compact .d-file-placeholder {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65em;
+  text-align: left;
+}
+
+d-file-input.is-compact .d-file-icon-wrap {
+  width: 1.85em;
+  height: 1.85em;
+  min-width: 1.25em;
+  min-height: 1.25em;
+  max-width: 2.25em;
+  max-height: 2.25em;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  font-size: 0.95em;
+}
+
+d-file-input .d-file-dropzone:active {
+  transform: scale(0.985);
+}
+
+d-file-input .d-file-dropzone:hover {
+  border-color: var(--accent);
+  background-color: var(--container-l-hover, var(--container));
+}
+
+d-file-input.dragover .d-file-dropzone {
+  border-color: var(--accent);
+  border-style: solid;
+  background-color: color-mix(in srgb, var(--accent) 8%, var(--container-l));
+}
+
+d-file-input .d-file-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  pointer-events: none;
+}
+
+d-file-input .d-file-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.05em;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+d-file-input:not(.is-compact) .d-file-text {
+  align-items: center;
+  text-align: center;
+}
+
+d-file-input.is-compact .d-file-text {
+  align-items: flex-start;
+  text-align: left;
+}
+
+d-file-input .d-file-icon-wrap {
+  width: 2.75em;
+  height: 2.75em;
+  min-width: 1.5em;
+  min-height: 1.5em;
+  max-width: 3em;
+  max-height: 3em;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--content-l) 5%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border);
+  font-size: 1.15em;
+  color: var(--content-l);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+d-file-input .d-file-dropzone:hover .d-file-icon-wrap {
+  transform: scale(1.08) translateY(-0.06em);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+d-file-input.dragover .d-file-icon-wrap {
+  transform: scale(1.15);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: var(--accent);
+}
+
+d-file-input .d-file-title {
+  font-size: 0.88em;
+  font-weight: 600;
+  color: var(--content);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+d-file-input .d-file-subtitle {
+  font-size: 0.72em;
+  color: var(--content-d);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+d-file-input .d-file-list {
+  display: none;
+  flex-direction: column;
+  gap: 0.5em;
+  width: 100%;
+  margin-top: 0.5em;
+}
+
+d-file-input .d-file-list.visible {
+  display: flex;
+}
+
+d-file-input .d-file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+  background: var(--container-l);
+  border: 1px solid var(--border-muted);
+  padding: 0.5em 0.75em;
+  border-radius: var(--base-radius);
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+d-file-input .d-file-item:hover {
+  border-color: var(--accent);
+  background-color: var(--container-l-hover, var(--container));
+  transform: translateY(-0.06em);
+}
+
+d-file-input .d-file-item-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  min-width: 0;
+  flex: 1;
+}
+
+d-file-input .d-file-item-icon {
+  width: 1.85em;
+  height: 1.85em;
+  min-width: 1.85em;
+  min-height: 1.85em;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: calc(var(--base-radius) * 0.65);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 1em;
+}
+
+d-file-input .d-file-item-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05em;
+  min-width: 0;
+  flex: 1;
+}
+
+d-file-input .d-file-item-name {
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--content);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+d-file-input .d-file-item-size {
+  font-size: 0.7em;
+  color: var(--content-d);
+}
+
+d-file-input .d-file-item-delete {
+  width: 1.75em;
+  height: 1.75em;
+  min-width: 1.75em;
+  min-height: 1.75em;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--red) 25%, transparent);
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.8em;
+  transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+d-file-input .d-file-item-delete:hover {
+  background: color-mix(in srgb, var(--red) 24%, transparent);
+  color: var(--red-hover);
+  transform: scale(1.08);
+}
+
+d-file-input input {
+  display: none;
+}
+
+@container (max-width: 20em) {
+  d-file-input.is-compact .d-file-placeholder {
+    gap: 0.5em;
+  }
+
+  d-file-input.is-compact .d-file-title {
+    font-size: 0.82em;
+  }
+
+  d-file-input.is-compact .d-file-subtitle {
+    font-size: 0.7em;
+  }
+}
+
+@container (max-width: 15em) {
+  d-file-input .d-file-subtitle {
+    display: none;
+  }
+
+  d-file-input .d-file-title {
+    font-size: 0.8em;
+    text-align: center;
+  }
+
+  d-file-input.is-compact .d-file-placeholder {
+    gap: 0.4em;
+  }
+
+  d-file-input .d-file-icon-wrap {
+    width: 1.6em;
+    height: 1.6em;
+    min-width: 1.6em;
+    min-height: 1.6em;
+    font-size: 0.85em;
+  }
+}
+
+@container (max-width: 10em) {
+  d-file-input .d-file-title {
+    display: none;
+  }
+
+  d-file-input .d-file-icon-wrap {
+    width: 1.4em;
+    height: 1.4em;
+    min-width: 1.4em;
+    min-height: 1.4em;
+    font-size: 0.8em;
+  }
+}
+
+d-file-input.error .d-file-dropzone,
+d-file-input.invalid .d-file-dropzone {
+  border-color: var(--red);
+  background-color: color-mix(in srgb, var(--red) 5%, var(--container-l));
+}
+
+d-file-input.error .d-file-icon-wrap,
+d-file-input.invalid .d-file-icon-wrap {
+  color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 35%, transparent);
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+}
+
+d-file-input.error .d-file-dropzone:hover,
+d-file-input.invalid .d-file-dropzone:hover {
+  border-color: var(--red);
+}
+
+d-file-input.shaking .d-file-dropzone {
+  animation: errorPulse 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}

@@ -1,0 +1,235 @@
+/*
+ * copyright 2019-2026 dstrn
+ * licensed under the apache license, version 2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+
+/* dButtonGroup */
+d-buttongroup {
+  --d-btngroup-radius: var(--base-radius);
+  display: inline-flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+d-buttongroup[orientation="vertical"] {
+  flex-direction: column;
+}
+
+d-buttongroup:not([orientation="vertical"]):has(> :is(d-text-input, d-combobox, d-datepicker, d-toggle, d-key[editable]):is(.error, .invalid)) {
+  align-items: flex-start;
+}
+
+d-buttongroup:not([orientation="vertical"])> :is(.btn, button, a.btn, d-hold-button, d-button, d-popover, d-tooltip, .d-btngroup-sep, hr),
+d-buttongroup:not([orientation="vertical"])> :is(d-popover, d-tooltip)> :is(.btn, button, a.btn),
+d-buttongroup:not([orientation="vertical"])> :is(d-popover, d-tooltip)> :is(.d-popover-trigger, .d-tooltip-trigger)> :is(.btn, button, a.btn) {
+  min-height: 2.4em;
+}
+
+d-buttongroup:not([orientation="vertical"])> d-icon-button {
+  align-self: center;
+}
+
+d-buttongroup:not([orientation="vertical"]):has(> :is(d-text-input, d-combobox, d-datepicker, d-toggle, d-key[editable]):is(.error, .invalid))> :is(.d-btngroup-sep, hr) {
+  align-self: flex-start;
+}
+
+d-buttongroup.d-btngroup-nested {
+  gap: 0.5em;
+  align-items: center;
+}
+
+d-buttongroup[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+d-buttongroup[disabled] > * {
+  pointer-events: none;
+}
+
+d-buttongroup:not(.d-btngroup-nested)> :is(.btn, button, a.btn, d-icon-button, d-hold-button, d-button, .d-btngroup-text, d-popover, d-tooltip, d-text-input, d-combobox, d-datepicker, d-toggle, d-key[editable]) {
+  position: relative;
+  z-index: 1;
+}
+
+d-buttongroup:not(.d-btngroup-nested)> :is(d-text-input, d-combobox, d-datepicker, d-toggle, d-key[editable]):is(.error, .invalid) {
+  z-index: 2;
+}
+
+d-buttongroup:not(.d-btngroup-nested)> :is(.btn, button, a.btn, d-icon-button, d-hold-button, d-button, .d-btngroup-text, d-popover, d-tooltip, d-text-input, d-combobox, d-datepicker, d-toggle, d-key[editable]):hover,
+d-buttongroup:not(.d-btngroup-nested)> :is(.btn, button, a.btn, d-icon-button, d-hold-button, d-button, .d-btngroup-text, d-popover, d-tooltip, d-text-input, d-combobox, d-datepicker, d-toggle, d-key[editable]):focus-within {
+  z-index: 3;
+}
+
+d-buttongroup:not(.d-btngroup-nested)> :is(.btn, button, a.btn, .d-btngroup-text),
+d-buttongroup:not(.d-btngroup-nested)> :is(d-popover, d-tooltip)> :is(.btn, button, a.btn),
+d-buttongroup:not(.d-btngroup-nested)> :is(d-popover, d-tooltip)> :is(.d-popover-trigger, .d-tooltip-trigger)> :is(.btn, button, a.btn),
+d-buttongroup:not(.d-btngroup-nested)>d-hold-button>button,
+d-buttongroup:not(.d-btngroup-nested)>d-button>button,
+d-buttongroup:not(.d-btngroup-nested)>d-text-input .input-wrapper,
+d-buttongroup:not(.d-btngroup-nested)>d-combobox .combo,
+d-buttongroup:not(.d-btngroup-nested)>d-datepicker .d-datepicker-trigger,
+d-buttongroup:not(.d-btngroup-nested)>d-toggle .d-toggle-track,
+d-buttongroup:not(.d-btngroup-nested)>d-key[editable] .d-key-caps {
+  border-radius: 0;
+  margin: 0;
+  box-shadow: none;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+d-buttongroup:not(.d-btngroup-nested)> :is(.btn, button, a.btn):active,
+d-buttongroup:not(.d-btngroup-nested)> :is(d-popover, d-tooltip)> :is(.btn, button, a.btn):active,
+d-buttongroup:not(.d-btngroup-nested)> :is(d-popover, d-tooltip)> :is(.d-popover-trigger, .d-tooltip-trigger)> :is(.btn, button, a.btn):active {
+  transform: scale(0.975);
+  z-index: 4;
+}
+
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :not(.d-btngroup-sep):not(hr)+ :not(.d-btngroup-sep):not(hr) {
+  margin-inline-start: -1px;
+}
+
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :first-child:is(.btn, button, a.btn, .d-btngroup-text),
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :first-child:is(d-popover, d-tooltip)> :is(.btn, button, a.btn),
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :first-child:is(d-popover, d-tooltip)> :is(.d-popover-trigger, .d-tooltip-trigger)> :is(.btn, button, a.btn),
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :first-child:is(d-hold-button)>button,
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :first-child:is(d-button)>button,
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :first-child:is(d-text-input) .input-wrapper,
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :first-child:is(d-combobox) .combo,
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :first-child:is(d-datepicker) .d-datepicker-trigger,
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :first-child:is(d-toggle) .d-toggle-track,
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :first-child:is(d-key[editable]) .d-key-caps {
+  border-start-start-radius: var(--d-btngroup-radius);
+  border-end-start-radius: var(--d-btngroup-radius);
+}
+
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :last-child:is(.btn, button, a.btn, .d-btngroup-text),
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :last-child:is(d-popover, d-tooltip)> :is(.btn, button, a.btn),
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :last-child:is(d-popover, d-tooltip)> :is(.d-popover-trigger, .d-tooltip-trigger)> :is(.btn, button, a.btn),
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :last-child:is(d-hold-button)>button,
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :last-child:is(d-button)>button,
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :last-child:is(d-text-input) .input-wrapper,
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :last-child:is(d-combobox) .combo,
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :last-child:is(d-datepicker) .d-datepicker-trigger,
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :last-child:is(d-toggle) .d-toggle-track,
+d-buttongroup:not(.d-btngroup-nested):not([orientation="vertical"])> :last-child:is(d-key[editable]) .d-key-caps {
+  border-start-end-radius: var(--d-btngroup-radius);
+  border-end-end-radius: var(--d-btngroup-radius);
+}
+
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :not(.d-btngroup-sep):not(hr)+ :not(.d-btngroup-sep):not(hr) {
+  margin-top: -1px;
+}
+
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :is(d-text-input, d-combobox, d-datepicker, d-toggle, d-key[editable]):is(.error, .invalid)+ :not(.d-btngroup-sep):not(hr) {
+  margin-top: 0.35em;
+}
+
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :first-child:is(.btn, button, a.btn, .d-btngroup-text),
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :first-child:is(d-popover, d-tooltip)> :is(.btn, button, a.btn),
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :first-child:is(d-popover, d-tooltip)> :is(.d-popover-trigger, .d-tooltip-trigger)> :is(.btn, button, a.btn),
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :first-child:is(d-hold-button)>button,
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :first-child:is(d-button)>button,
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :first-child:is(d-text-input) .input-wrapper,
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :first-child:is(d-combobox) .combo,
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :first-child:is(d-datepicker) .d-datepicker-trigger,
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :first-child:is(d-toggle) .d-toggle-track,
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :first-child:is(d-key[editable]) .d-key-caps {
+  border-start-start-radius: var(--d-btngroup-radius);
+  border-start-end-radius: var(--d-btngroup-radius);
+}
+
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :last-child:is(.btn, button, a.btn, .d-btngroup-text),
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :last-child:is(d-popover, d-tooltip)> :is(.btn, button, a.btn),
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :last-child:is(d-popover, d-tooltip)> :is(.d-popover-trigger, .d-tooltip-trigger)> :is(.btn, button, a.btn),
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :last-child:is(d-hold-button)>button,
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :last-child:is(d-button)>button,
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :last-child:is(d-text-input) .input-wrapper,
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :last-child:is(d-combobox) .combo,
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :last-child:is(d-datepicker) .d-datepicker-trigger,
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :last-child:is(d-toggle) .d-toggle-track,
+d-buttongroup:not(.d-btngroup-nested)[orientation="vertical"]> :last-child:is(d-key[editable]) .d-key-caps {
+  border-end-start-radius: var(--d-btngroup-radius);
+  border-end-end-radius: var(--d-btngroup-radius);
+}
+
+d-buttongroup .d-btngroup-sep,
+d-buttongroup>hr {
+  display: block;
+  flex-shrink: 0;
+  border: 0;
+  margin: 0;
+  align-self: stretch;
+  width: 1px;
+  background: var(--border);
+  opacity: 0.7;
+  z-index: 2;
+}
+
+d-buttongroup[orientation="vertical"] .d-btngroup-sep,
+d-buttongroup[orientation="vertical"]>hr {
+  width: auto;
+  height: 1px;
+}
+
+d-buttongroup.d-btngroup-dividers:not(.d-btngroup-nested):not([orientation="vertical"])> :not(.d-btngroup-sep)+ :not(.d-btngroup-sep):not(d-text-input):not(d-combobox):not(d-datepicker):not(d-toggle):not(d-key):not(d-hold-button):not(d-button),
+d-buttongroup.d-btngroup-dividers:not(.d-btngroup-nested):not([orientation="vertical"])> :not(.d-btngroup-sep)+ d-hold-button>button,
+d-buttongroup.d-btngroup-dividers:not(.d-btngroup-nested):not([orientation="vertical"])> :not(.d-btngroup-sep)+ d-button>button {
+  border-inline-start: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+
+d-buttongroup.d-btngroup-dividers:not(.d-btngroup-nested)[orientation="vertical"]> :not(.d-btngroup-sep)+ :not(.d-btngroup-sep):not(d-text-input):not(d-combobox):not(d-datepicker):not(d-toggle):not(d-key):not(d-hold-button):not(d-button),
+d-buttongroup.d-btngroup-dividers:not(.d-btngroup-nested)[orientation="vertical"]> :not(.d-btngroup-sep)+ d-hold-button>button,
+d-buttongroup.d-btngroup-dividers:not(.d-btngroup-nested)[orientation="vertical"]> :not(.d-btngroup-sep)+ d-button>button {
+  border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+
+d-buttongroup .d-btngroup-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 2.4em;
+  padding: 0 var(--space-m);
+  font-size: inherit;
+  background: var(--container-l);
+  border: var(--border-s);
+  white-space: nowrap;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+:where(d-buttongroup .d-btngroup-text) {
+  color: var(--content-d);
+}
+
+d-buttongroup> :is(d-popover, d-tooltip, d-text-input, d-combobox, d-datepicker, d-toggle, d-key[editable]) {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+d-buttongroup> :is(d-popover, d-tooltip)> :is(.d-popover-trigger, .d-tooltip-trigger) {
+  display: inline-flex;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+}
+
+d-buttongroup> :is(d-popover, d-tooltip)> :is(.d-popover-trigger, .d-tooltip-trigger)> :is(.btn, button, a.btn) {
+  width: 100%;
+  height: 100%;
+  min-height: 2.4em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  d-buttongroup> :is(.btn, button, a.btn),
+  d-buttongroup> d-button>button,
+  d-buttongroup> :is(d-popover, d-tooltip)> :is(.btn, button, a.btn),
+  d-buttongroup> :is(d-popover, d-tooltip)> :is(.d-popover-trigger, .d-tooltip-trigger)> :is(.btn, button, a.btn) {
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+}

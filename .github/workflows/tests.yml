@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [22]
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: use node ${{ matrix.node-version }}
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+    - run: npm ci
+    - name: fetch native addon
+      run: |
+        asset="dfws_$(node -p '[process.platform, process.arch, process.versions.modules].join("_")').node"
+        tag="v$(node -p "require('./package.json').version")"
+        curl -fsSL "https://github.com/dstrn-xyz/binaries/releases/download/$tag/$asset" -o "dfws/$asset"
+        test -s "dfws/$asset" || { echo "::error::native addon missing or empty at dfws/$asset"; exit 1; }
+    - run: npm test

@@ -1,0 +1,190 @@
+/*
+ * copyright 2019-2026 dstrn
+ * licensed under the apache license, version 2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+
+/* dKey */
+d-key {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  user-select: none;
+  font-family: inherit;
+  line-height: 1;
+}
+
+d-key[editable],
+d-key.error,
+d-key.invalid {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+d-key .d-key-caps {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25em;
+}
+
+d-key.error .d-key-cap,
+d-key.invalid .d-key-cap {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+d-key .d-key-cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.65em;
+  height: 1.65em;
+  padding: 0 0.45em;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1;
+  border-radius: calc(var(--base-radius) * 0.5);
+  background: var(--container);
+  border: var(--border-s);
+  border-bottom-width: 2px;
+  border-bottom-color: var(--border-muted);
+  box-sizing: border-box;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.16s ease, color 0.16s ease;
+}
+
+:where(d-key .d-key-cap) {
+  color: var(--content-l);
+}
+
+d-key .d-key-cap:hover {
+  transform: translateY(-1px);
+  background: var(--container-l);
+}
+
+d-key .d-key-cap:active,
+d-key .d-key-cap.pressed {
+  transform: translateY(1px) scale(0.94);
+  border-bottom-width: 1px;
+  background: var(--accent);
+}
+
+:where(d-key .d-key-cap:active, d-key .d-key-cap.pressed) {
+  color: oklch(from var(--accent) clamp(0, (0.85 - l) * 1000, 1) 0 0);
+}
+
+d-key .d-key-cap.d-key-pop {
+  animation: dKeyPop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+d-key .d-key-sep {
+  font-size: 0.75em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+:where(d-key .d-key-sep) {
+  color: var(--content-d);
+}
+
+d-key .d-key-placeholder {
+  font-size: 0.8em;
+  color: var(--content-d);
+  line-height: 1.2;
+}
+
+d-key[editable] {
+  cursor: pointer;
+  outline: none;
+  box-sizing: border-box;
+}
+
+d-key[editable] .d-key-caps {
+  min-height: 2.4em;
+  padding: 0 0.6em;
+  border-radius: var(--base-radius);
+  background: var(--container);
+  border: var(--border-s);
+  box-sizing: border-box;
+  width: 100%;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+d-key[editable]:not([disabled]) .d-key-caps:hover {
+  border-color: var(--border-normal);
+}
+
+d-key[editable]:focus-visible .d-key-caps,
+d-key[editable].recording .d-key-caps {
+  border-color: var(--accent);
+  background: var(--container-l);
+}
+
+d-key[editable].error .d-key-caps,
+d-key[editable].invalid .d-key-caps {
+  border-color: var(--red);
+}
+
+d-key.shaking .d-key-caps {
+  animation: errorShake .5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+d-key[editable].recording .d-key-placeholder {
+  color: var(--accent);
+  animation: dKeyPulse 1.4s ease-in-out infinite;
+}
+
+d-key[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+d-key[disabled] > * {
+  pointer-events: none;
+}
+
+.d-key-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  vertical-align: middle;
+}
+
+.btn d-key .d-key-cap {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  border-color: color-mix(in srgb, currentColor 24%, transparent);
+  border-bottom-color: color-mix(in srgb, currentColor 32%, transparent);
+  color: inherit;
+}
+
+@keyframes dKeyPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dKeyPulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  d-key .d-key-cap.d-key-pop,
+  d-key[editable].recording .d-key-placeholder {
+    animation: none;
+  }
+}

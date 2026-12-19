@@ -1,0 +1,51 @@
+name: publish
+ 
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  test-and-publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: install dependencies
+        run: npm ci || npm install
+
+      - name: fetch native addon
+        run: |
+          asset="dfws_$(node -p '[process.platform, process.arch, process.versions.modules].join("_")').node"
+          tag="v$(node -p "require('./package.json').version")"
+          curl -fsSL "https://github.com/dstrn-xyz/binaries/releases/download/$tag/$asset" -o "dfws/$asset"
+          test -s "dfws/$asset" || { echo "::error::native addon missing or empty at dfws/$asset"; exit 1; }
+
+      - name: run tests
+        run: npm test
+
+      - name: publish to npm
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: create github release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,10 @@
+/*
+ * copyright 2019-2026 dstrn
+ * licensed under the apache license, version 2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+
+/* dMorph */
+d-morph:not([d-visible]):not([d-morph-proxy]) {
+  display: none;
+}

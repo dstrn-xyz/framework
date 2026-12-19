@@ -1,0 +1,61 @@
+/*
+ * copyright 2019-2026 dstrn
+ * licensed under the apache license, version 2.0
+ * https://www.apache.org/licenses/LICENSE-2.0
+ */
+
+/* dSkeleton */
+d-skeleton {
+  display: block;
+}
+
+d-skeleton .d-sk {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--content-l) 6%, var(--container-l)) 25%, color-mix(in srgb, var(--content-l) 12%, var(--container-l)) 50%, color-mix(in srgb, var(--content-l) 6%, var(--container-l)) 75%);
+  background-size: 200% 100%;
+  animation: dSkeletonShimmer 1.5s ease-in-out infinite;
+  border-radius: var(--base-radius);
+}
+
+d-skeleton .d-sk-circle {
+  border-radius: 50%;
+}
+
+d-skeleton .d-sk-text-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  width: 100%;
+}
+
+d-skeleton .d-sk-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  width: 100%;
+  border: var(--border-s);
+  padding: 1em;
+  border-radius: var(--base-radius);
+}
+
+d-skeleton .d-sk-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+d-skeleton .d-sk-card-titles {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+@keyframes dSkeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}

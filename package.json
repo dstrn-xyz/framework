@@ -1,0 +1,101 @@
+{
+  "name": "@dstrn/framework",
+  "version": "0.21.0",
+  "description": "dframework is an opinionated framework that enforces architectural consistency and deterministic behavior. it controls the complete application lifecycle including routing, rendering, components, styling, assets, state management, compilation, transport, and native runtime integration.",
+  "type": "module",
+  "author": "dstrn",
+  "license": "Apache-2.0",
+  "homepage": "https://framework.dstrn.xyz",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dstrn-xyz/framework.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dstrn-xyz/framework/issues"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "nodejs",
+    "framework",
+    "web",
+    "spa",
+    "mysql",
+    "orm",
+    "websockets",
+    "native",
+    "ios",
+    "android",
+    "desktop",
+    "tauri",
+    "csrf",
+    "rate-limit"
+  ],
+  "bin": {
+    "dstrn": "./bin/cli.js"
+  },
+  "main": "./core/Exports.js",
+  "exports": {
+    ".": "./core/Exports.js",
+    "./testing": "./core/testing/index.js"
+  },
+  "scripts": {
+    "dev": "node bin/cli.js serve",
+    "test": "node tests/run.js",
+    "test:coverage": "node tests/run.js --coverage",
+    "postinstall": "node scripts/postinstall.mjs || true"
+  },
+  "files": [
+    "bin/",
+    "console/",
+    "core/",
+    "runtimes/",
+    "!runtimes/**/target/**",
+    "!runtimes/**/target",
+    "!runtimes/**/.gradle/**",
+    "!runtimes/**/.gradle",
+    "!runtimes/**/build/**",
+    "!runtimes/**/build",
+    "!runtimes/**/Assets.xcassets/**",
+    "!runtimes/**/Assets.xcassets",
+    "!runtimes/**/icons/**",
+    "!runtimes/**/icons",
+    "!runtimes/**/local.properties",
+    "!runtimes/desktop/src-tauri/gen/**",
+    "!runtimes/desktop/src-tauri/gen",
+    "!runtimes/desktop/src-tauri/src/bridge.js",
+    "!runtimes/ios/dframework/polyfill/bridge.js",
+    "!runtimes/android/app/src/main/assets/bridge.js",
+    "scripts/postinstall.mjs",
+    "dfws/fetch.mjs",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "TRADEMARK.md"
+  ],
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "chokidar": "^4.0.3",
+    "pngjs": "^7.0.0",
+    "multiparty": "^4.2.3",
+    "terser": "^5.44.1",
+    "unzipper": "^0.12.3",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "mysql2": "^3.5.0"
+  },
+  "peerDependencies": {
+    "mysql2": "^3.5.0",
+    "pg": ">=8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "mysql2": {
+      "optional": true
+    },
+    "pg": {
+      "optional": true
+    }
+  }
+}

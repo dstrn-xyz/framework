@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">dframework</string>
+    <string name="dstrn_target_url">@@DSTRN_TARGET_URL@@</string>
+</resources>
